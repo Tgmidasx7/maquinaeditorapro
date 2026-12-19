@@ -14,6 +14,7 @@
 <meta property="og:description" content="Cole o arquivo na IA que você já paga, mande o vídeo bruto e receba pronto pra postar: corte, legenda palavra por palavra, zoom, efeitos e trilha.">
 <meta property="og:url" content="https://tgmidasx7.github.io/maquinaeditorapro/nova-versao/">
 <meta name="twitter:card" content="summary">
+<link rel="preload" as="image" href="assets/hero.svg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a00'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23030816'/%3E%3Cpath d='M26 18l22 14-22 14z' fill='url(%23g)'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -219,6 +220,37 @@ footer a{color:var(--mut)}
   .nav .btn{display:none}
   .offer{padding:34px 22px}
 }
+
+/* ===== elevação nível referência: editorial cinematográfico ===== */
+:root{--serif:Georgia,"Times New Roman",serif;--gold:#e7c993;--max:1220px}
+body{font-size:1.02rem}
+.wrap{width:min(calc(100% - 3rem),1220px);padding:0}
+section{padding:clamp(4.5rem,8.5vw,8rem) 0}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.9rem,5.6vw,5.1rem);line-height:1.04;letter-spacing:-.035em}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.1vw,3.7rem);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--fire2)}
+.btn{border-radius:9px;padding:17px 30px;letter-spacing:.01em}
+.btn-sm{border-radius:8px}
+.card,.vid-card,.stat{border-radius:14px;background:rgba(10,24,52,.58)}
+.kicker{color:var(--gold)}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:0;min-height:760px;display:flex;align-items:center}
+.hero-img{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#030816 0%,rgba(3,8,22,.94) 24%,rgba(3,8,22,.55) 52%,transparent 78%),linear-gradient(0deg,#030816,transparent 22%,transparent 82%,rgba(3,8,22,.35))}
+.hero-inner{padding-block:5.5rem 6.5rem}
+.hero-copy{max-width:640px}
+.hero .lead{max-width:34rem}
+.hero .promptbar{margin-top:30px}
+.stats{margin:0;padding:26px 0;border-bottom:1px solid var(--line)}
+.art{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.art-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+figure{margin:0}
+figcaption{color:var(--dim);font-size:.88rem;margin-top:12px;text-align:center}
+.motion-toggle{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:.95rem;flex:none}
+.motion-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.nav nav{margin-left:0}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (max-width:960px){.art-split{grid-template-columns:1fr}.hero{min-height:0}.hero-img{object-position:78% 50%;opacity:.55}}
+@media (max-width:640px){.wrap{width:calc(100% - 2.5rem)}.hero-inner{padding-block:3.5rem 4.5rem}h1{font-size:2.65rem}}
 </style>
 </head>
 <body>
@@ -236,17 +268,20 @@ footer a{color:var(--mut)}
       <a href="#possibilidades">Recursos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
+    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="Pausar animações da página" title="Pausar animações">⏸</button>
     <a class="btn btn-sm buy" href="#oferta">Quero a minha · R$ 67</a>
   </div>
 </header>
 
 <main id="conteudo">
 <!-- HERO -->
-<div class="wrap hero" id="topo">
-  <div class="hero-grid">
-    <div>
+<section class="hero" id="topo" style="padding:0">
+  <img class="hero-img" src="assets/hero.svg" alt="Criador diante de um anel orbital de luz feito de trilhas de edição, com quadros de vídeo flutuando" width="1536" height="1024" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
       <p class="badge"><i aria-hidden="true"></i> Novo · na IA que você já paga · joga o bruto, sai pronto</p>
-      <h1>Cole esse arquivo na sua IA e transforme ela no seu <span class="grad">editor de vídeos profissional.</span></h1>
+      <h1>Cole esse arquivo na sua IA e transforme ela no seu <em>editor de vídeos profissional.</em></h1>
       <p class="lead">Você grava no celular e pede em português. <strong>A sua IA corta as pausas, legenda palavra por palavra, põe zoom, efeito e trilha</strong> — e devolve o MP4 pronto pra postar. Sem abrir programa de edição. Sem virar a noite no CapCut.</p>
       <ul class="checks">
         <li>1 prompt e pronto — pede do seu jeito</li>
@@ -260,21 +295,11 @@ footer a{color:var(--mut)}
       </div>
       <p class="price-line"><span class="strike">R$ 197</span> · hoje por <strong>R$ 67 à vista</strong> ou <strong>12x de R$ 6,92</strong> (total parcelado R$ 83,04)</p>
       <p class="micro">✓ Acesso imediato por e-mail · ✓ Garantia de 7 dias · ✓ Pagamento único, sem mensalidade da Máquina<br>Requer plano pago do Claude ou do ChatGPT, contratado à parte.</p>
-    </div>
-    <div>
-      <div class="stage" aria-hidden="true">
-        <div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div>
-        <span class="chip c1">ZOOM 1.4x</span><span class="chip c2">LEGENDA AUTO</span><span class="chip c3">✓ exportando 9:16</span>
-        <div class="phone"><div class="screen">
-          <span class="rec"><b>●</b> EDITANDO · AO VIVO</span>
-          <div class="face">🎙️</div>
-          <p class="caption"><span>Você</span> <span>grava.</span> <span>Ela</span> <span class="hl">edita.</span> <span>Você posta.</span></p>
-          <div class="timeline"><i></i></div>
-        </div></div>
-      </div>
       <p class="promptbar" aria-label="Exemplo de pedido para a IA"><b>Você:</b> <span id="typed">corta as pausas, põe legenda e zoom</span><span class="caret" aria-hidden="true"></span></p>
     </div>
   </div>
+</section>
+<div class="wrap">
   <div class="stats" role="list" aria-label="Números da Máquina Editora Pro">
     <div class="stat" role="listitem"><b data-count="100" data-prefix="+">+100</b><span>recursos e estilos</span></div>
     <div class="stat" role="listitem"><b data-count="10">10</b><span>estilos de animação</span></div>
@@ -385,6 +410,10 @@ footer a{color:var(--mut)}
   <p class="kicker">// novas possibilidades <b>· laboratório de recursos</b></p>
   <h2>Um vídeo. Quantas versões você quer?</h2>
   <p class="lead" style="max-width:820px">Toque num recurso, copie o pedido e cole na sua IA. São exemplos do que entra no mesmo prompt — a Máquina tem +100 recursos e estilos pra combinar.</p>
+  <figure class="reveal" style="max-width:880px;margin:34px auto 8px">
+    <img class="art" src="assets/estilos.svg" alt="A mesma cena em dez estilos de animação: lousa, pixel art, neon, quadrinhos, 3D, blocos de montar, aquarela, filme retrô, flat e cinematográfico dourado" width="850" height="850" loading="lazy" decoding="async">
+    <figcaption>Os 10 estilos de animação do Bônus 3 — a mesma cena, dez caras. Ilustração do pacote.</figcaption>
+  </figure>
   <div class="filters" role="group" aria-label="Filtrar recursos por categoria">
     <button class="chipbtn" type="button" aria-pressed="true" data-filter="todos">Todos</button>
     <button class="chipbtn" type="button" aria-pressed="false" data-filter="legenda">Legenda e texto</button>
@@ -413,6 +442,17 @@ footer a{color:var(--mut)}
   <p class="kicker">// pra quem é <b>· tripulação</b></p>
   <h2>Pra quem precisa de vídeo toda semana.</h2>
   <p class="lead" style="max-width:760px">Você não tem problema de conteúdo. Tem problema de edição. Se gravar é fácil e postar é que trava, a Máquina foi feita pra você.</p>
+  <div class="art-split" style="margin-top:40px">
+    <figure class="reveal">
+      <img class="art" src="assets/nichos.svg" alt="Celular em órbita cercado por vídeos de loja, imóvel, saúde, advocacia, beleza e academia" width="850" height="850" loading="lazy" decoding="async">
+      <figcaption>20 estilos por nicho prontos — loja, corretor, saúde, advogado, beleza e mais. Ilustração do pacote.</figcaption>
+    </figure>
+    <div>
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15">Diga o seu nicho. <em style="color:var(--fire2)">A Máquina veste o vídeo certo.</em></h3>
+      <p>Legenda, ritmo, cores e abertura já vêm montados pro seu mercado — e o estilo que você aprovar fica salvo pros próximos vídeos, mantendo a cara da sua conta em toda postagem.</p>
+      <p class="quote">“<b>Edita no estilo de corretor, com meu @ no fim</b>”</p>
+    </div>
+  </div>
   <div class="grid g3" style="margin-top:36px">
     <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M16 10l5-3v11l-5-3"/></svg></div><h3>Criador de conteúdo</h3><p>Grava muito e posta pouco porque a edição trava. Agora o bruto de hoje vira o post de hoje.</p></article>
     <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Social media</h3><p>Entrega reels de vários clientes sem virar a noite no CapCut — e sem perder o padrão de cada conta.</p></article>
@@ -587,6 +627,13 @@ footer a{color:var(--mut)}
     a.rel = "noopener";
   });
   document.getElementById("year").textContent = new Date().getFullYear();
+  var mt = document.getElementById("motionToggle");
+  if (mt) mt.addEventListener("click", function(){
+    var paused = document.body.classList.toggle("paused");
+    mt.setAttribute("aria-pressed", paused ? "true" : "false");
+    mt.setAttribute("aria-label", paused ? "Retomar animações da página" : "Pausar animações da página");
+    mt.textContent = paused ? "▶" : "⏸";
+  });
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
