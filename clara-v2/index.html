@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máquina Editora Pro — Edição Clara</title>
+<meta name="description" content="Cole esse arquivo na sua IA e transforme ela no seu editor de vídeos profissional. Você grava no celular, pede em português e recebe o vídeo vertical pronto pra postar. 12x de R$ 6,92 ou R$ 67 à vista, com 7 dias de garantia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Máquina Editora Pro — Edição Clara">
+<meta property="og:description" content="Você grava no celular, pede em português, a IA edita e exporta vertical pronto pra postar. Sem saber editar nem programar.">
+<meta property="og:image" content="../v3/videos/capa.jpg">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Cpath d='M26 19l21 13-21 13z' fill='%23e4572e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#faf6ef; --bg2:#fffdf8; --paper:#fffefa;
+  --ink:#141210; --ink2:#4a4238; --muted:#857a6b;
+  --orange:#e4572e; --orange-d:#c2410c; --orange-soft:#fdeadd; --sand:#f1e7d7;
+  --line:#141210; --radius:22px;
+  --hard:7px 7px 0 var(--orange);
+  --hard-ink:7px 7px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,6vw,3.1rem);font-weight:900;text-transform:uppercase}
+h2 .serif{font-family:'Fraunces',serif;font-style:italic;font-weight:700;text-transform:none;letter-spacing:-.01em;color:var(--orange)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d);margin-bottom:16px}
+.eyebrow::before{content:"//";color:var(--orange);font-weight:700}
+.section{padding:76px 0}
+.section-head{max-width:760px;margin-bottom:40px}
+.section-head p{color:var(--ink2);margin-top:14px;font-size:1.06rem}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .js .reveal{opacity:1;transform:none}
+  .marquee-track,.gear,.belt-dot,.cap-bar{animation:none!important}
+  .phone{transform:none!important}
+}
+
+/* ============ HERO EDITORIAL ============ */
+.hero{position:relative;padding:24px 0 84px;background:
+  radial-gradient(620px 420px at 92% -80px,rgba(228,87,46,.16),transparent 65%),
+  linear-gradient(180deg,#fdf3e3 0%,var(--bg) 70%);
+  border-bottom:2px solid var(--ink)}
+.hero::after{content:"EDIÇÃO CLARA — EDIÇÃO CLARA — EDIÇÃO CLARA";position:absolute;right:-8px;top:120px;writing-mode:vertical-rl;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.35em;color:rgba(20,18,16,.28);white-space:nowrap}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 44px}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Archivo',sans-serif;font-weight:900;font-size:1.02rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none;box-shadow:4px 4px 0 var(--orange)}
+.logo-mark svg{width:18px;height:18px}
+.logo small{display:block;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:.64rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.edicao-selo{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--paper);border:1.5px solid var(--ink);padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.edicao-selo i{font-style:normal;color:var(--orange)}
+.hero-grid{display:grid;gap:40px;align-items:center;position:relative;z-index:1}
+.hero-media{order:2}.hero-cta-zone{order:3}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fdf3e3;border-radius:99px;padding:9px 16px;font-size:.82rem;font-weight:700;margin-bottom:24px;box-shadow:4px 4px 0 var(--orange)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+.hero h1{font-size:clamp(2.35rem,8.4vw,4.35rem);font-weight:900;text-transform:uppercase}
+.hero h1 .serif{font-family:'Fraunces',serif;font-style:italic;font-weight:700;text-transform:none;color:var(--orange);letter-spacing:-.02em}
+.hero h1 .mark{background:linear-gradient(transparent 62%,#ffc9a8 62%);padding:0 .06em}
+.hero-sub{margin-top:22px;font-size:clamp(1.03rem,3vw,1.2rem);color:var(--ink2);max-width:580px}
+.hero-sub strong{color:var(--ink)}
+.hero-checks{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;list-style:none}
+.hero-checks li{display:flex;align-items:center;gap:7px;background:var(--paper);border:1.5px solid var(--ink);border-radius:99px;padding:7px 14px;font-size:.85rem;font-weight:700;box-shadow:3px 3px 0 rgba(20,18,16,.9)}
+.hero-checks svg{width:15px;height:15px;flex:none}
+.hero-media{position:relative;max-width:372px;width:100%;margin-inline:auto;padding:14px 6px}
+.phone{position:relative;z-index:1;background:var(--ink);border-radius:38px;padding:11px;transform:rotate(2.6deg);box-shadow:16px 18px 0 rgba(228,87,46,.9),0 34px 60px rgba(20,18,16,.28);transition:transform .35s ease}
+.phone:hover{transform:rotate(0deg)}
+.phone video{border-radius:29px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#241d17}
+.sticker{position:absolute;z-index:2;background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink);font-size:.82rem;font-weight:800;line-height:1.25}
+.sticker span{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.sticker.s1{left:-6px;bottom:44px;transform:rotate(-3deg)}
+.sticker.s2{right:-4px;top:26px;transform:rotate(3deg);background:var(--orange);color:#fff}
+.sticker.s2 span{color:#ffe3d3}
+.hero-cta-zone{margin-top:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:var(--orange);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:1.08rem;text-transform:uppercase;letter-spacing:.01em;text-decoration:none;padding:20px 34px;border-radius:99px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease;width:100%;max-width:540px}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.cta svg{width:20px;height:20px;flex:none}
+.price-line{margin-top:20px;font-size:1rem;color:var(--ink2)}
+.price-line strong{color:var(--ink);font-size:1.14rem}
+.price-line .de{text-decoration:line-through;color:var(--muted)}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:.88rem;font-weight:700;color:var(--ink2)}
+.trust-row span{display:inline-flex;align-items:center;gap:7px}
+.trust-row svg{width:16px;height:16px;flex:none}
+
+/* ============ FAIXA PRETA / MARQUEE ============ */
+.marquee{background:var(--ink);color:#fdf3e3;overflow:hidden;padding:16px 0;border-bottom:2px solid var(--ink)}
+.marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:.95rem;white-space:nowrap}
+.marquee-track i{font-style:normal;color:var(--orange)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.band-black{background:var(--ink);color:#fdf3e3}
+.band-black h2{color:#fdf3e3}
+.band-black .section-head p{color:#cbbfa9}
+.band-black .eyebrow{color:#ffb38a}
+
+/* ============ STATS ============ */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stat{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:26px 18px;text-align:left;box-shadow:var(--hard);transition:transform .18s ease,box-shadow .18s ease}
+.stat:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--orange)}
+.stat b{font-family:'Archivo',sans-serif;font-size:clamp(2rem,7vw,3rem);font-weight:900;display:block;line-height:1;letter-spacing:-.03em}
+.stat b em{font-style:normal;color:var(--orange)}
+.stat p{color:var(--muted);font-size:.9rem;font-weight:700;margin-top:9px;text-transform:uppercase;letter-spacing:.05em}
+
+/* ============ FÁBRICA SVG ============ */
+.factory{background:var(--paper);border:2px solid var(--ink);border-radius:28px;box-shadow:var(--hard-ink);padding:26px 18px 10px;margin-bottom:44px;overflow:hidden}
+.factory figcaption{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding:12px 0 14px}
+.factory figcaption b{color:var(--orange-d)}
+.gear{transform-origin:center;transform-box:fill-box;animation:spin 9s linear infinite}
+.gear.rev{animation-direction:reverse;animation-duration:7s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.belt-dot{animation:belt 2.6s linear infinite}
+@keyframes belt{to{transform:translateX(46px)}}
+.cap-bar{animation:cap 1.8s ease-in-out infinite}
+.cap-bar.d2{animation-delay:.45s}.cap-bar.d3{animation-delay:.9s}
+@keyframes cap{0%,100%{opacity:.25}45%{opacity:1}}
+
+/* ============ PASSOS EDITORIAIS ============ */
+.steps{display:grid;gap:0;border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:30px 4px;border-bottom:2px solid var(--ink);align-items:start;transition:background .2s ease}
+.step:hover{background:#fff3e2}
+.step .num{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2.6rem,9vw,4.4rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--ink);letter-spacing:-.04em;min-width:1.35em}
+.step:hover .num{color:var(--orange);-webkit-text-stroke:2px var(--orange)}
+.step h3{font-size:1.28rem;font-weight:800;margin-bottom:8px;text-transform:uppercase;letter-spacing:-.01em}
+.step p{color:var(--ink2);max-width:620px}
+.step code{background:var(--orange-soft);border:1.5px solid var(--ink);color:var(--orange-d);border-radius:8px;padding:1px 9px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.9em;white-space:nowrap}
+.duo{display:grid;gap:18px;margin-top:34px}
+.duo .card{display:flex;gap:17px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--hard)}
+.duo .ic{width:52px;height:52px;flex:none;border-radius:15px;background:var(--orange-soft);border:1.5px solid var(--ink);display:grid;place-items:center}
+.duo .ic svg{width:26px;height:26px}
+.duo h3{font-size:1.12rem;font-weight:800;margin-bottom:6px;text-transform:uppercase}
+.duo p{color:var(--ink2);font-size:.96rem}
+
+/* ============ ANTES X DEPOIS (faixa preta) ============ */
+.vs-grid{display:grid;gap:22px}
+.vs-pair{background:#1e1a16;border:1.5px solid #3a332a;border-radius:28px;padding:24px;box-shadow:8px 8px 0 rgba(228,87,46,.85)}
+.vs-pair h3{font-size:1.22rem;font-weight:800;text-transform:uppercase;color:#fdf3e3;margin-bottom:6px}
+.vs-pair>p{color:#cbbfa9;font-size:.96rem;margin-bottom:18px}
+.vs-videos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs-vid{position:relative}
+.vs-vid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#241d17;border:1.5px solid #3a332a}
+.vs-label{position:absolute;top:10px;left:10px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:99px;background:rgba(20,18,16,.85);color:#fdf3e3;border:1px solid #55493a}
+.vs-label.depois{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* ============ CARDS GENÉRICOS ============ */
+.grid{display:grid;gap:18px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:27px 24px;box-shadow:var(--hard);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--orange)}
+.profile{display:flex;gap:16px;align-items:flex-start}
+.profile .ic{width:52px;height:52px;flex:none;border-radius:15px;background:var(--sand);border:1.5px solid var(--ink);display:grid;place-items:center}
+.profile .ic svg{width:26px;height:26px}
+.profile h3{font-size:1.06rem;font-weight:800;margin-bottom:5px;text-transform:uppercase}
+.profile p{color:var(--ink2);font-size:.94rem}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:21px 22px}
+.feat .tick{width:29px;height:29px;flex:none;border-radius:9px;background:var(--orange);border:1.5px solid var(--ink);display:grid;place-items:center;margin-top:1px}
+.feat .tick svg{width:15px;height:15px}
+.feat h3{font-size:1rem;font-weight:800;margin-bottom:3px;text-transform:uppercase}
+.feat p{color:var(--ink2);font-size:.92rem}
+
+/* ============ PROMPTS ============ */
+.prompt-box{margin-top:26px;background:var(--ink);border:2px solid var(--ink);border-radius:28px;padding:32px 26px;color:#f3e9d7;box-shadow:var(--hard)}
+.prompt-box h3{color:#fdf3e3;font-size:1.4rem;font-weight:900;text-transform:uppercase;margin-bottom:7px}
+.prompt-box h3 .serif{font-family:'Fraunces',serif;font-style:italic;text-transform:none;color:#ffb38a}
+.prompt-box>p{color:#cbbfa9;font-size:.96rem;margin-bottom:22px}
+.prompt{display:flex;gap:12px;align-items:center;background:rgba(253,243,227,.06);border:1.5px solid #3a332a;border-radius:16px;padding:15px 17px;margin-bottom:12px}
+.prompt p{flex:1;font-size:.96rem;color:#fdf3e3}
+.prompt p::before{content:"“";color:var(--orange);font-weight:800}
+.prompt p::after{content:"”";color:var(--orange);font-weight:800}
+.copy-btn{flex:none;border:1.5px solid var(--ink);cursor:pointer;background:var(--orange);color:#fff;font-family:'Inter',sans-serif;font-weight:800;font-size:.82rem;padding:10px 17px;border-radius:99px;box-shadow:3px 3px 0 rgba(253,243,227,.85);transition:transform .15s ease,background .2s ease}
+.copy-btn:hover{transform:translate(-1px,-1px)}
+.copy-btn.ok{background:#22c55e}
+
+/* ============ COMPARAÇÃO + CALCULADORA ============ */
+.compare{display:grid;gap:20px}
+.comp{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:29px 25px;box-shadow:6px 6px 0 rgba(20,18,16,.9)}
+.comp h3{font-size:1.12rem;font-weight:900;text-transform:uppercase;margin-bottom:4px}
+.comp .who{color:var(--muted);font-size:.87rem;font-weight:600;margin-bottom:19px}
+.comp ul{list-style:none;display:grid;gap:11px;font-size:.95rem;color:var(--ink2)}
+.comp li{display:flex;gap:9px;align-items:flex-start}
+.comp li svg{width:17px;height:17px;flex:none;margin-top:2px}
+.comp .big{font-family:'Archivo',sans-serif;font-size:1.6rem;font-weight:900;margin-top:20px;line-height:1.12;letter-spacing:-.02em}
+.comp .big small{display:block;font-family:'Inter',sans-serif;font-size:.84rem;font-weight:600;color:var(--muted);margin-top:5px;letter-spacing:0}
+.comp.destaque{background:#fff3e2;box-shadow:var(--hard);position:relative}
+.comp.destaque .flag{position:absolute;top:-15px;left:22px;background:var(--orange);color:#fff;border:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:99px;box-shadow:3px 3px 0 var(--ink)}
+.comp.destaque .big{color:var(--orange-d)}
+.calc{margin-top:30px;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:32px 27px;box-shadow:var(--hard-ink)}
+.calc h3{font-size:1.4rem;font-weight:900;text-transform:uppercase;margin-bottom:7px}
+.calc>p{color:var(--ink2);font-size:.96rem;margin-bottom:26px}
+.calc label{font-weight:700;font-size:.96rem;display:flex;justify-content:space-between;gap:12px;margin-bottom:13px}
+.calc label output{font-family:'Archivo',sans-serif;font-weight:900;color:var(--orange-d);font-size:1.15rem;white-space:nowrap}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:12px;border-radius:99px;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--orange) var(--fill,50%),var(--sand) var(--fill,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:grab}
+input[type=range]::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:grab}
+.calc-result{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:26px}
+.calc-result .r{border:1.5px solid var(--ink);border-radius:18px;padding:19px;text-align:center}
+.calc-result .r small{display:block;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.calc-result .r b{font-family:'Archivo',sans-serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:900;letter-spacing:-.02em}
+.r.freela{background:#fdeadd;color:#8a3410}
+.r.maquina{background:#e4f6e9;color:#14532d}
+.calc-eco{margin-top:18px;text-align:center;font-size:1.03rem;color:var(--ink2)}
+.calc-eco strong{color:var(--orange-d);font-family:'Archivo',sans-serif;font-weight:900;font-size:1.25rem}
+
+/* ============ STACK RECIBO ============ */
+.offer-band{background:linear-gradient(180deg,var(--bg),#fdeedd);border-top:2px solid var(--ink)}
+.receipt{max-width:660px;margin-inline:auto;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:10px 10px 0 var(--orange);position:relative}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 10px -4px,transparent 11px,var(--paper) 12px);background-size:22px 14px}
+.receipt::before{top:-2px;transform:rotate(180deg)}
+.receipt::after{bottom:-2px}
+.receipt-head{text-align:center;padding:34px 26px 8px}
+.receipt-head .mono{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.receipt-head h3{font-size:1.65rem;font-weight:900;text-transform:uppercase;margin:8px 0 5px}
+.receipt-head p{color:var(--ink2);font-size:.94rem}
+.stack{list-style:none;padding:18px 28px 4px;font-family:'JetBrains Mono',monospace}
+.stack li{display:flex;align-items:baseline;gap:10px;padding:11px 0;font-size:.9rem}
+.stack .nome{flex:none;max-width:72%}
+.stack .nome small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.stack .dots{flex:1;border-bottom:2px dotted #cbbfa9;transform:translateY(-4px);min-width:18px}
+.stack .valor{font-weight:700;white-space:nowrap}
+.stack .valor s{color:var(--muted);font-weight:500}
+.stack .valor .free{color:#16a34a}
+.stack li.bonus .nome{font-weight:700}
+.receipt-total{margin:14px 28px 0;border-top:2px dashed var(--ink);padding:18px 0 4px;font-family:'JetBrains Mono',monospace;font-size:.92rem;display:grid;gap:7px}
+.receipt-total .row{display:flex;justify-content:space-between;gap:14px}
+.receipt-total s{color:var(--muted)}
+.offer-price{text-align:center;padding:20px 28px 38px}
+.offer-price .hoje{font-family:'Archivo',sans-serif;font-size:clamp(2.2rem,8.5vw,3.1rem);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.offer-price .hoje span{color:var(--orange)}
+.offer-price .avista{font-weight:700;color:var(--ink2);margin-top:6px}
+.offer-price .prazo{display:inline-block;margin-top:16px;background:var(--orange-soft);border:1.5px solid var(--ink);color:var(--orange-d);font-size:.85rem;font-weight:800;padding:8px 16px;border-radius:99px;box-shadow:3px 3px 0 var(--ink)}
+.offer-price .cta{margin-top:22px}
+
+/* ============ CORTEZ / GARANTIA ============ */
+.cortez{display:grid;gap:28px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:36px 29px;box-shadow:var(--hard)}
+.avatar-wrap{position:relative;width:132px}
+.avatar{width:132px;height:132px;border-radius:36px;background:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;color:#fdf3e3;font-family:'Archivo',sans-serif;font-weight:900;font-size:3rem;box-shadow:7px 7px 0 var(--orange)}
+.avatar-wrap .play{position:absolute;right:-14px;bottom:-14px;width:46px;height:46px;border-radius:50%;background:var(--orange);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.avatar-wrap .play svg{width:17px;height:17px}
+.cortez h3{font-size:1.7rem;font-weight:900;text-transform:uppercase;margin-bottom:3px}
+.cortez .handle{color:var(--orange-d);font-weight:800;font-family:'JetBrains Mono',monospace;font-size:.92rem;margin-bottom:15px}
+.cortez p{color:var(--ink2);margin-bottom:12px}
+.cortez blockquote{border:2px solid var(--ink);background:#fff3e2;border-radius:16px;padding:16px 19px;font-weight:800;font-size:1.03rem;box-shadow:5px 5px 0 var(--ink)}
+.garantia{display:grid;gap:24px;align-items:center;background:#eaf7ee;border:2px solid var(--ink);border-radius:28px;padding:36px 29px;text-align:center;box-shadow:7px 7px 0 #22c55e}
+.selo{width:118px;height:118px;margin-inline:auto;border-radius:50%;background:var(--paper);border:3px dashed #16a34a;display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg)}
+.selo div{text-align:center;line-height:1.05}
+.selo b{font-family:'Archivo',sans-serif;font-weight:900;font-size:2rem;color:#16a34a;display:block}
+.selo span{font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.garantia h3{font-size:1.55rem;font-weight:900;text-transform:uppercase;margin-bottom:10px}
+.garantia p{color:var(--ink2);max-width:580px;margin-inline:auto}
+
+/* ============ FAQ ============ */
+.faq{max-width:800px;margin-inline:auto;display:grid;gap:14px}
+.faq-item{background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 rgba(20,18,16,.9);overflow:hidden;transition:box-shadow .2s ease}
+.faq-item.open{box-shadow:var(--hard)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:none;border:0;cursor:pointer;padding:21px 23px;font-family:'Archivo',sans-serif;font-weight:800;font-size:1.02rem;color:var(--ink)}
+.faq-q .plus{flex:none;width:33px;height:33px;border-radius:50%;background:var(--orange-soft);border:1.5px solid var(--ink);color:var(--orange-d);display:grid;place-items:center;font-size:1.3rem;font-weight:800;transition:transform .3s ease,background .3s ease,color .3s ease}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--orange);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.faq-a p{padding:0 23px 23px;color:var(--ink2);font-size:.97rem}
+
+/* ============ FINAL / RODAPÉ ============ */
+.final{text-align:center;background:radial-gradient(560px 340px at 50% -40px,rgba(228,87,46,.20),transparent 65%),linear-gradient(180deg,var(--bg),#fdeedd);border-top:2px solid var(--ink)}
+.final h2{max-width:800px;margin-inline:auto}
+.final p{color:var(--ink2);max-width:580px;margin:18px auto 32px;font-size:1.06rem}
+.final .price-line{margin-top:20px}
+footer{background:var(--ink);color:#cbbfa9;padding:48px 0 118px;font-size:.9rem;border-top:2px solid var(--ink)}
+footer .wrap{display:grid;gap:16px;text-align:center}
+footer .flogo{color:#fdf3e3;font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:1.05rem}
+footer a{color:#ffb38a;font-weight:700}
+footer .fine{font-size:.82rem;color:#8d7f6a;max-width:700px;margin-inline:auto}
+
+/* ============ CTA FIXO MOBILE ============ */
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:14px;background:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:12px 12px 12px 18px;box-shadow:6px 6px 0 var(--orange);transform:translateY(150%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.sticky-cta.show{transform:none}
+.sticky-cta .p{color:#fdf3e3;line-height:1.2;flex:1;min-width:0}
+.sticky-cta .p b{font-family:'Archivo',sans-serif;font-weight:900;font-size:1.02rem;display:block;white-space:nowrap}
+.sticky-cta .p span{font-size:.74rem;color:#cbbfa9;font-weight:600;white-space:nowrap}
+.sticky-cta a{flex:none;background:var(--orange);color:#fff;text-decoration:none;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:.92rem;padding:15px 20px;border-radius:15px;border:1.5px solid #fdf3e3}
+
+@media (min-width:760px){
+  .section{padding:100px 0}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .grid.cols2{grid-template-columns:repeat(2,1fr)}
+  .grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .duo{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .cortez{grid-template-columns:auto 1fr;padding:46px}
+  .garantia{grid-template-columns:auto 1fr;text-align:left;padding:46px}
+  .garantia p{margin-inline:0}
+  .sticky-cta{display:none}
+  footer{padding-bottom:52px}
+}
+@media (min-width:980px){
+  .hero{padding-top:30px}
+  .hero-grid{grid-template-columns:1.14fr .86fr;column-gap:64px;row-gap:36px;grid-template-areas:"text media" "cta media"}
+  .hero-grid>div:first-child{grid-area:text}
+  .hero-media{grid-area:media;order:initial}
+  .hero-cta-zone{grid-area:cta;order:initial;align-self:start}
+  .cta{width:auto}
+  .offer-price .cta,.final .cta{width:100%;max-width:540px}
+  .vs-grid{grid-template-columns:1fr 1fr}
+  .step{grid-template-columns:190px 1fr;gap:34px;padding:36px 10px}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 34px)}
+  .hero::after{display:none}
+  .sticker.s1{left:0}.sticker.s2{right:0}
+  .stack{padding-inline:20px}
+  .receipt-total{margin-inline:20px}
+  .stack .nome{max-width:64%}
+  .prompt{flex-direction:column;align-items:stretch}
+  .copy-btn{align-self:flex-start}
+  .step{gap:16px}
+}
+</style>
+</head>
+<body>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5v15l13-7.5z" fill="#e4572e"/></svg></span>
+        <span>Máquina<br>Editora Pro<small>Editor de vídeos com IA</small></span>
+      </div>
+      <span class="edicao-selo"><i>✦</i> Edição Clara</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> Funciona no Claude e no ChatGPT*</span>
+        <h1>Cole esse arquivo na sua IA e transforme ela no seu <span class="serif">editor de vídeos</span> <span class="mark">profissional</span></h1>
+        <p class="hero-sub">Você grava no celular, pede <strong>em português</strong> e a IA corta as pausas, legenda palavra por palavra, põe zoom e efeitos e exporta <strong>vertical, pronto pra postar</strong>. Sem saber editar. Sem saber programar.</p>
+        <ul class="hero-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>1 prompt e pronto</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>+20 vídeos por dia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem aparecer, se quiser</li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <span class="sticker s2">1 prompt<span>e o vídeo sai editado</span></span>
+        <div class="phone">
+          <video src="../v3/videos/beneficios.mp4" poster="../v3/videos/beneficios.jpg" controls playsinline preload="metadata" aria-label="Vídeo de demonstração da Máquina Editora Pro"></video>
+        </div>
+        <span class="sticker s1">Pronto pra postar<span>vertical 9:16 · legendado</span></span>
+      </div>
+
+        <div class="hero-cta-zone">
+          <a class="cta" href="https://pay.cakto.com.br/3g2ziv4_1419724?utm_term=pagina_a">Quero minha editora de IA
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+          <p class="price-line"><span class="de">R$ 197</span> → hoje <strong>12x de R$ 6,92</strong> (total R$ 83,04) ou <strong>R$ 67 à vista</strong></p>
+          <div class="trust-row">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Acesso imediato por e-mail</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Pagamento seguro</span>
+          </div>
+        </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ================= NÚMEROS ================= -->
+<section class="section" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b><em>+</em><span data-count="100">0</span></b><p>recursos e estilos</p></div>
+      <div class="stat reveal"><b><span data-count="10">0</span></b><p>estilos de animação</p></div>
+      <div class="stat reveal"><b><span data-count="20">0</span></b><p>nichos prontos</p></div>
+      <div class="stat reveal"><b><em>+</em><span data-count="20">0</span></b><p>vídeos por dia</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Da galeria pro feed em <span class="serif">4 passos</span></h2>
+      <p>Nada de linha do tempo, nada de tutorial de 3 horas. Você conversa com a IA como conversa com uma pessoa — e ela edita.</p>
+    </div>
+
+    <figure class="factory reveal" aria-label="Ilustração da fábrica de edição: o celular com o vídeo bruto entra, passa pelas engrenagens e legendas, e saem vídeos verticais prontos">
+      <svg viewBox="0 0 920 300" role="img" aria-hidden="true">
+        <!-- entrada: celular com vídeo bruto -->
+        <g>
+          <rect x="34" y="58" width="104" height="196" rx="20" fill="#141210"/>
+          <rect x="44" y="72" width="84" height="168" rx="12" fill="#f1e7d7"/>
+          <circle cx="86" cy="128" r="24" fill="#e4572e"/>
+          <path d="M64 196c4-22 14-32 22-32s18 10 22 32z" fill="#141210"/>
+          <rect x="56" y="210" width="60" height="8" rx="4" fill="#cbbfa9"/>
+          <rect x="66" y="224" width="40" height="8" rx="4" fill="#cbbfa9"/>
+          <text x="86" y="284" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#857a6b">VÍDEO BRUTO</text>
+        </g>
+        <!-- seta -->
+        <g stroke="#141210" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M156 156h44M188 142l14 14-14 14"/>
+        </g>
+        <!-- máquina -->
+        <g>
+          <rect x="222" y="44" width="400" height="212" rx="26" fill="#fff3e2" stroke="#141210" stroke-width="3"/>
+          <rect x="222" y="44" width="400" height="46" rx="26" fill="#141210"/>
+          <circle cx="254" cy="67" r="8" fill="#e4572e"/><circle cx="282" cy="67" r="8" fill="#f4a259"/><circle cx="310" cy="67" r="8" fill="#4ade80"/>
+          <text x="560" y="74" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#fdf3e3">MÁQUINA EDITORA PRO</text>
+          <!-- engrenagens -->
+          <g class="gear" fill="#e4572e" stroke="#141210" stroke-width="3">
+            <path d="M330 108l7 12 14-3 1 14 13 6-6 13 10 10-12 8 3 14-14 1-6 13-13-6-10 10-8-12-14 3-1-14-13-6 6-13-10-10 12-8-3-14 14-1 6-13 13 6 10-10z" transform="translate(-38,-24) scale(.92)"/>
+            <circle cx="292" cy="140" r="15" fill="#fff3e2"/>
+          </g>
+          <g class="gear rev" fill="#141210">
+            <path d="M430 122l5 9 11-2 1 11 10 4-4 10 8 8-9 6 2 11-11 1-4 10-10-4-8 8-6-9-11 2-1-11-10-4 4-10-8-8 9-6-2-11 11-1 4-10 10 4 8-8z" transform="translate(-30,-16) scale(.9)"/>
+            <circle cx="378" cy="146" r="11" fill="#fff3e2"/>
+          </g>
+          <!-- legendas acendendo -->
+          <g font-family="Archivo,sans-serif" font-weight="800" font-size="17">
+            <rect class="cap-bar" x="452" y="118" width="66" height="30" rx="8" fill="#e4572e"/>
+            <text x="485" y="139" text-anchor="middle" fill="#fff">CORTE</text>
+            <rect class="cap-bar d2" x="526" y="118" width="66" height="30" rx="8" fill="#141210"/>
+            <text x="559" y="139" text-anchor="middle" fill="#fdf3e3">ZOOM</text>
+            <rect class="cap-bar d3" x="452" y="156" width="140" height="30" rx="8" fill="#f4a259"/>
+            <text x="522" y="177" text-anchor="middle" fill="#141210">LEGENDA VIVA</text>
+          </g>
+          <!-- esteira -->
+          <rect x="246" y="216" width="352" height="16" rx="8" fill="#141210"/>
+          <g fill="#fdf3e3">
+            <circle class="belt-dot" cx="262" cy="224" r="4"/><circle class="belt-dot" cx="308" cy="224" r="4"/>
+            <circle class="belt-dot" cx="354" cy="224" r="4"/><circle class="belt-dot" cx="400" cy="224" r="4"/>
+            <circle class="belt-dot" cx="446" cy="224" r="4"/><circle class="belt-dot" cx="492" cy="224" r="4"/>
+            <circle class="belt-dot" cx="538" cy="224" r="4"/>
+          </g>
+          <text x="422" y="284" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#857a6b">A IA EDITA POR VOCÊ</text>
+        </g>
+        <!-- seta -->
+        <g stroke="#141210" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M642 156h44M674 142l14 14-14 14"/>
+        </g>
+        <!-- saída: vídeos verticais prontos -->
+        <g>
+          <g transform="rotate(-6 736 156)">
+            <rect x="700" y="66" width="76" height="156" rx="16" fill="#fffefa" stroke="#141210" stroke-width="3"/>
+            <rect x="709" y="76" width="58" height="100" rx="9" fill="#fdeadd"/>
+            <path d="M732 106l20 13-20 13z" fill="#e4572e"/>
+            <rect x="712" y="186" width="52" height="9" rx="4.5" fill="#e4572e"/>
+            <rect x="720" y="201" width="36" height="8" rx="4" fill="#141210"/>
+          </g>
+          <g transform="rotate(5 830 156)">
+            <rect x="792" y="56" width="82" height="172" rx="17" fill="#141210"/>
+            <rect x="801" y="66" width="64" height="116" rx="10" fill="#e4572e"/>
+            <path d="M826 104l22 14-22 14z" fill="#fff"/>
+            <rect x="804" y="192" width="58" height="10" rx="5" fill="#fdf3e3"/>
+            <rect x="812" y="208" width="42" height="8" rx="4" fill="#f4a259"/>
+          </g>
+          <text x="792" y="284" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#857a6b">PRONTO PRA POSTAR</text>
+        </g>
+      </svg>
+      <figcaption>Entra vídeo bruto <b>→</b> sai vídeo editado, legendado e vertical</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step reveal"><span class="num">01</span><div>
+        <h3>Solte o arquivo na sua IA</h3>
+        <p>Você recebe a Máquina Editora Pro por e-mail, logo após a compra. É um arquivo só: arraste ele pra dentro do Claude ou do ChatGPT*.</p>
+      </div></div>
+      <div class="step reveal"><span class="num">02</span><div>
+        <h3>Ela se instala sozinha</h3>
+        <p>Escreva <code>instale a Máquina de Edição</code> e pronto. A própria IA configura tudo — você não mexe em código, não instala programa nenhum.</p>
+      </div></div>
+      <div class="step reveal"><span class="num">03</span><div>
+        <h3>Mande o vídeo e peça em português</h3>
+        <p>Envie o vídeo bruto do celular e peça do seu jeito: “corta as pausas, legenda palavra por palavra e deixa dinâmico”. Ela entende e executa.</p>
+      </div></div>
+      <div class="step reveal"><span class="num">04</span><div>
+        <h3>Receba pronto pra postar</h3>
+        <p>Vídeo vertical editado, com zoom, efeitos e legenda — no formato do Reels, TikTok e Shorts. Baixou, postou.</p>
+      </div></div>
+    </div>
+
+    <div class="duo">
+      <div class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span>
+        <div><h3>Não precisa saber editar nem programar</h3>
+        <p>Se você sabe mandar uma mensagem, sabe usar a Máquina. Todo o trabalho técnico é dela — o seu é só pedir.</p></div>
+      </div>
+      <div class="card reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="13" height="10" rx="2"/><path d="M6 19.5h7M9.5 14.5v5"/><rect x="17" y="9" width="5" height="10.5" rx="1.6"/></svg></span>
+        <div><h3>Computador ou celular</h3>
+        <p>Funciona em computador Windows ou Mac e também pelo celular. Sem exigir máquina potente: quem processa é a IA.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANTES X COM A MÁQUINA ================= -->
+<section class="section band-black">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Antes × com a Máquina</span>
+      <h2>O mesmo vídeo. <span class="serif">Outra</span> retenção.</h2>
+      <p>Vídeos reais, editados pela Máquina. Aperte o play nos pares e veja a diferença que corte, legenda e ritmo fazem nos primeiros segundos.</p>
+    </div>
+    <div class="vs-grid">
+      <article class="vs-pair reveal">
+        <h3>Vídeo falado</h3>
+        <p>À esquerda, a gravação crua, com pausas e respiros. À direita, o mesmo conteúdo cortado e legendado palavra por palavra.</p>
+        <div class="vs-videos">
+          <div class="vs-vid"><span class="vs-label">Antes</span>
+            <video src="../v3/videos/antes_fala.mp4" poster="../v3/videos/antes_fala.jpg" controls playsinline preload="metadata" aria-label="Vídeo falado antes da edição"></video></div>
+          <div class="vs-vid"><span class="vs-label depois">Com a Máquina</span>
+            <video src="../v3/videos/fala.mp4" poster="../v3/videos/fala.jpg" controls playsinline preload="metadata" aria-label="Vídeo falado editado pela Máquina Editora Pro"></video></div>
+        </div>
+      </article>
+      <article class="vs-pair reveal">
+        <h3>Vídeo de impacto</h3>
+        <p>Zoom, efeitos e ritmo de retenção aplicados automaticamente — sem você abrir nenhum editor.</p>
+        <div class="vs-videos">
+          <div class="vs-vid"><span class="vs-label">Antes</span>
+            <video src="../v3/videos/antes_impacto.mp4" poster="../v3/videos/antes_impacto.jpg" controls playsinline preload="metadata" aria-label="Vídeo de impacto antes da edição"></video></div>
+          <div class="vs-vid"><span class="vs-label depois">Com a Máquina</span>
+            <video src="../v3/videos/impacto.mp4" poster="../v3/videos/impacto.jpg" controls playsinline preload="metadata" aria-label="Vídeo de impacto editado pela Máquina Editora Pro"></video></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ================= PRA QUEM É ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pra quem é</span>
+      <h2>Feita pra quem tem <span class="serif">vídeo parado</span> na galeria</h2>
+      <p>Se o seu gargalo não é gravar — é editar — a Máquina foi desenhada pra você.</p>
+    </div>
+    <div class="grid cols3">
+      <article class="card profile reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+        <div><h3>Criador de conteúdo</h3><p>Poste todo dia sem passar a noite na linha do tempo. Volume com qualidade, no seu ritmo.</p></div>
+      </article>
+      <article class="card profile reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5"/></svg></span>
+        <div><h3>Social media</h3><p>Entregue os vídeos dos clientes em minutos e atenda mais contas sem contratar editor.</p></div>
+      </article>
+      <article class="card profile reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-6h5v6"/></svg></span>
+        <div><h3>Dono de negócio</h3><p>Mostre produto, bastidor e oferta em vídeo toda semana — sem depender de agência.</p></div>
+      </article>
+      <article class="card profile reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 013-3v0a3 3 0 013 3v1.5M3 13h18"/></svg></span>
+        <div><h3>Profissional liberal</h3><p>Advogado, médico, corretor, consultor: autoridade em vídeo, sem virar editor nas horas vagas.</p></div>
+      </article>
+      <article class="card profile reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8L20 19M8.2 16.2L20 5"/></svg></span>
+        <div><h3>Editor freelancer</h3><p>Automatize o corte e a legenda e multiplique quantos clientes você consegue atender.</p></div>
+      </article>
+      <article class="card profile reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-3.2-8-6.6-8-10.6A4.6 4.6 0 0112 7a4.6 4.6 0 018 3.4c0 4-3.5 7.4-8 10.6z"/></svg></span>
+        <div><h3>Quem nunca editou</h3><p>Zero experiência? Melhor ainda: você não tem vício de editor nenhum. Só pedir em português.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECURSOS ================= -->
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">O que ela faz</span>
+      <h2>Um editor completo, <span class="serif">dentro</span> da sua IA</h2>
+      <p>+100 recursos e estilos trabalhando juntos a cada pedido. Os principais:</p>
+    </div>
+    <div class="grid cols2">
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Corte de pausas automático</h3><p>Remove silêncios, respiros e “ééé…” pra o vídeo nunca arrastar.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Legenda palavra por palavra</h3><p>A palavra acende no ritmo da fala — o estilo que segura o dedo de rolar.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Zoom dinâmico</h3><p>Aproxima nos momentos certos pra criar energia e destacar a ideia.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Efeitos e transições</h3><p>Impacto visual sem exagero: efeito a serviço da retenção, não do enfeite.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Trilha e som</h3><p>Música e efeitos sonoros no ponto, sem brigar com a sua voz.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Vídeo animado sem aparecer</h3><p>Não quer mostrar o rosto? Ela monta vídeo animado a partir do seu texto ou áudio.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Estilos por nicho</h3><p>20 nichos prontos e 10 estilos de animação: o visual certo pro seu mercado.</p></div></article>
+      <article class="card feat reveal"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <div><h3>Gancho de 3 segundos</h3><p>Kit pra abrir o vídeo prendendo atenção logo no primeiro fôlego.</p></div></article>
+    </div>
+
+    <div class="prompt-box reveal">
+      <h3>É só pedir. <span class="serif">Literalmente.</span></h3>
+      <p>Exemplos reais de pedidos — toque em copiar e cole na sua IA depois de instalar a Máquina:</p>
+      <div class="prompt"><p>Edita esse vídeo: corta as pausas, legenda palavra por palavra e deixa bem dinâmico.</p>
+        <button class="copy-btn" type="button" data-copy="Edita esse vídeo: corta as pausas, legenda palavra por palavra e deixa bem dinâmico.">Copiar</button></div>
+      <div class="prompt"><p>Transforma esse áudio em vídeo animado vertical, sem eu aparecer, com legenda grande.</p>
+        <button class="copy-btn" type="button" data-copy="Transforma esse áudio em vídeo animado vertical, sem eu aparecer, com legenda grande.">Copiar</button></div>
+      <div class="prompt"><p>Usa o estilo do meu nicho, põe zoom nos momentos de impacto e trilha leve ao fundo.</p>
+        <button class="copy-btn" type="button" data-copy="Usa o estilo do meu nicho, põe zoom nos momentos de impacto e trilha leve ao fundo.">Copiar</button></div>
+      <div class="prompt"><p>Cria um gancho forte pros 3 primeiros segundos e exporta pronto pra Reels.</p>
+        <button class="copy-btn" type="button" data-copy="Cria um gancho forte pros 3 primeiros segundos e exporta pronto pra Reels.">Copiar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARAÇÃO + CALCULADORA ================= -->
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Faça a conta</span>
+      <h2>30 vídeos por mês: <span class="serif">três</span> caminhos</h2>
+      <p>Editar na mão, pagar freelancer ou pedir pra Máquina. Os números falam sozinhos:</p>
+    </div>
+    <div class="compare">
+      <article class="comp reveal">
+        <h3>Você no CapCut</h3><p class="who">Editando um por um, na mão</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Cortar pausa por pausa, vídeo a vídeo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Legenda ajustada manualmente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Noites e fins de semana na edição</li>
+        </ul>
+        <p class="big">Dezenas de horas<small>do seu mês — todo mês</small></p>
+      </article>
+      <article class="comp reveal">
+        <h3>Editor freelancer</h3><p class="who">Pagando por vídeo entregue</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Custo que volta todo mês</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Prazo e revisão na agenda de outro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Postar mais = pagar mais</li>
+        </ul>
+        <p class="big">A partir de R$ 1.500<small>por mês, pra 30 vídeos</small></p>
+      </article>
+      <article class="comp destaque reveal">
+        <span class="flag">O caminho esperto</span>
+        <h3>Máquina Editora Pro</h3><p class="who">Sua IA editando por você</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>1 prompt e o vídeo sai editado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>+20 vídeos por dia, no seu ritmo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Pagamento único, sem mensalidade da Máquina</li>
+        </ul>
+        <p class="big">R$ 67 uma vez<small>+ o plano pago da sua IA, à parte*</small></p>
+      </article>
+    </div>
+
+    <div class="calc reveal">
+      <h3>Calculadora de economia</h3>
+      <p>Arraste e veja quanto custaria o mesmo volume com freelancer a R$ 50 por vídeo — contra R$ 67 uma única vez.</p>
+      <label for="calcRange">Vídeos por mês <output id="calcOut" for="calcRange">30 vídeos</output></label>
+      <input type="range" id="calcRange" min="5" max="60" step="1" value="30" aria-label="Quantidade de vídeos por mês">
+      <div class="calc-result">
+        <div class="r freela"><small>Freelancer / mês</small><b id="calcFreela">R$ 1.500</b></div>
+        <div class="r maquina"><small>Máquina Editora Pro</small><b>R$ 67 <span style="font-size:.55em;font-weight:700">uma vez</span></b></div>
+      </div>
+      <p class="calc-eco">Em 12 meses, você deixa de gastar <strong id="calcEco">R$ 17.933</strong> com edição.</p>
+    </div>
+  </div>
+</section>
+<!-- ================= STACK / OFERTA ================= -->
+<section class="section offer-band" id="oferta">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">Tudo o que você recebe</span>
+      <h2>O recibo completo, <span class="serif">sem</span> letra miúda</h2>
+      <p>Produto, bônus e guias — item por item, com o valor de cada um se fosse vendido separado.</p>
+    </div>
+
+    <div class="receipt reveal">
+      <div class="receipt-head">
+        <p class="mono">Máquina Editora Pro · Edição Clara</p>
+        <h3>Sua editora de IA</h3>
+        <p>Acesso imediato por e-mail · garantia de 7 dias</p>
+      </div>
+      <ul class="stack">
+        <li><span class="nome">Máquina Editora Pro completa<small>o arquivo que transforma sua IA em editora</small></span><span class="dots"></span><span class="valor"><s>R$ 297</s></span></li>
+        <li><span class="nome">Vídeo animado sem aparecer</span><span class="dots"></span><span class="valor"><span class="free">incluso</span></span></li>
+        <li><span class="nome">Funciona no ChatGPT e no Claude*</span><span class="dots"></span><span class="valor"><span class="free">incluso</span></span></li>
+        <li><span class="nome">Instalação em 1 passo</span><span class="dots"></span><span class="valor"><span class="free">incluso</span></span></li>
+        <li><span class="nome">Legenda do seu jeito</span><span class="dots"></span><span class="valor"><span class="free">incluso</span></span></li>
+        <li><span class="nome">Guia passo a passo</span><span class="dots"></span><span class="valor"><s>R$ 47</s></span></li>
+        <li><span class="nome">Biblioteca de prompts</span><span class="dots"></span><span class="valor"><s>R$ 47</s></span></li>
+        <li class="bonus"><span class="nome">Bônus 1 · 20 estilos por nicho</span><span class="dots"></span><span class="valor"><s>R$ 97</s></span></li>
+        <li class="bonus"><span class="nome">Bônus 2 · Kit gancho 3 segundos</span><span class="dots"></span><span class="valor"><s>R$ 67</s></span></li>
+        <li class="bonus"><span class="nome">Bônus 3 · 10 estilos de animação</span><span class="dots"></span><span class="valor"><s>R$ 97</s></span></li>
+        <li class="bonus"><span class="nome">Bônus 4 · 12 meses de atualizações</span><span class="dots"></span><span class="valor"><s>R$ 97</s></span></li>
+      </ul>
+      <div class="receipt-total">
+        <div class="row"><span>Tudo separado</span><s>R$ 749</s></div>
+        <div class="row"><span>Preço normal</span><s>R$ 197</s></div>
+      </div>
+      <div class="offer-price">
+        <p class="hoje">12x de <span>R$ 6,92</span></p>
+        <p class="avista">total R$ 83,04 · ou <strong>R$ 67 à vista</strong></p>
+        <span class="prazo">Preço de lançamento até 31/12</span><br>
+        <a class="cta" href="https://pay.cakto.com.br/3g2ziv4_1419724?utm_term=pagina_a">Garantir minha Máquina
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+        <div class="trust-row" style="justify-content:center">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Acesso imediato por e-mail</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CORTEZ ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Quem é o Cortez</span>
+      <h2>Quem construiu a <span class="serif">Máquina</span></h2>
+    </div>
+    <div class="cortez reveal">
+      <div class="avatar-wrap">
+        <div class="avatar" aria-hidden="true">C</div>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span>
+      </div>
+      <div>
+        <h3>Cortez</h3>
+        <p class="handle">@cortez_ia</p>
+        <p>Engenheiro de automações e especialista em IA. Por trás de páginas dark com <strong>+500 milhões de visualizações</strong>, o Cortez viveu o gargalo que você conhece: gravar é fácil, editar é o que trava a postagem.</p>
+        <p>A Máquina Editora Pro nasceu dessa rotina — o sistema que ele usa pra transformar gravação crua em vídeo pronto, agora dentro da sua IA.</p>
+        <blockquote>“Eu gravei. A edição é da Máquina.”</blockquote>
+      </div>
+    </div>
+
+    <div class="garantia reveal" style="margin-top:26px">
+      <div class="selo"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h3>Risco zero por 7 dias</h3>
+        <p>Instale, edite seus vídeos e veja com os próprios olhos. Se em até 7 dias você achar que não é pra você, é só pedir: <strong>reembolso integral, sem perguntas</strong> e sem burocracia. O risco é todo nosso — o vídeo postado é todo seu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section band-black">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">As dúvidas</span>
+      <h2>Perguntou, <span class="serif">respondido</span></h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Não sou técnico. Vou conseguir usar?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Vai. A instalação é escrever “instale a Máquina de Edição” e deixar a IA configurar tudo. Depois, é só mandar o vídeo e pedir em português, como numa conversa. O guia passo a passo acompanha você em cada etapa — sem código, sem programa de edição.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">O vídeo vai ficar com cara de vídeo de IA?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Não. Quem aparece é você, gravado do seu celular — a Máquina só edita: corta, legenda, põe zoom e ritmo. O resultado é o seu vídeo, com acabamento profissional, como nos exemplos aqui da página.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Meu computador é simples. Funciona?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Funciona. O processamento pesado acontece na IA, não na sua máquina. Você pode usar em computador Windows ou Mac e também pelo celular.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">E se eu travar no meio do caminho?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Você tem o guia passo a passo e a biblioteca de prompts prontos pra copiar e colar. E, se mesmo assim não for pra você, a garantia de 7 dias devolve 100% do valor, sem perguntas.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Quantos vídeos posso editar?<span class="plus">+</span></button>
+        <div class="faq-a"><p>A Máquina não impõe limite — dá pra passar de 20 vídeos por dia. O limite é o do plano da sua IA (Claude ou ChatGPT), que é pago à parte e segue as regras de cada plataforma.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" type="button" aria-expanded="false">Vale mesmo os R$ 67?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Compare: um único vídeo com freelancer custa em torno de R$ 50. A Máquina custa R$ 67 uma vez — ou 12x de R$ 6,92 — e edita todos os seus vídeos daí em diante, com 12 meses de atualizações inclusos. E você ainda tem 7 dias pra testar com reembolso integral.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FECHAMENTO ================= -->
+<section class="section final">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center">Última chamada</span>
+    <h2>Aquele vídeo parado na sua galeria pode ser postado <span class="serif">ainda hoje</span></h2>
+    <p>Você já gravou. Falta só a edição — e agora ela cabe num prompt. Instale a Máquina, peça em português e poste.</p>
+    <a class="cta" href="https://pay.cakto.com.br/3g2ziv4_1419724?utm_term=pagina_a">Quero postar hoje
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+    <p class="price-line"><strong>12x de R$ 6,92</strong> (total R$ 83,04) ou <strong>R$ 67 à vista</strong> · preço de lançamento até 31/12</p>
+    <div class="trust-row" style="justify-content:center">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias, reembolso integral</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Acesso imediato por e-mail</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="flogo">Máquina Editora Pro · Edição Clara</p>
+    <p><a href="https://maquinaeditora.pro/privacidade.html">Política de Privacidade</a></p>
+    <p class="fine">*A Máquina Editora Pro funciona no Claude e no ChatGPT e requer um plano pago de uma dessas IAs, contratado à parte diretamente com a plataforma escolhida. Este produto não é afiliado à Anthropic nem à OpenAI. Resultados de alcance e vendas dependem do seu conteúdo e da sua constância — a Máquina entrega a edição, o palco é seu.</p>
+  </div>
+</footer>
+
+<!-- CTA fixo (mobile) -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="p"><b>12x de R$ 6,92</b><span>ou R$ 67 à vista · 7 dias de garantia</span></div>
+  <a href="https://pay.cakto.com.br/3g2ziv4_1419724?utm_term=pagina_a">Quero agora</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Marquee (conteúdo duplicado p/ loop perfeito) */
+  var items = ["+100 recursos e estilos","10 estilos de animação","20 nichos prontos","+20 vídeos por dia","1 prompt e pronto","Sem saber editar","Garantia de 7 dias"];
+  var track = document.getElementById("marqueeTrack");
+  if (track) {
+    var html = "";
+    for (var r = 0; r < 2; r++) {
+      items.forEach(function(t){ html += "<span>" + t + " <i>✦</i></span>"; });
+    }
+    track.innerHTML = html;
+  }
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+    /* fallback: garante visível o que já está na tela (ex.: chegada por âncora) */
+    setTimeout(function(){
+      revealEls.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("in");
+      });
+    }, 900);
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Contadores animados */
+  var counters = document.querySelectorAll("[data-count]");
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1200;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* FAQ acordeão */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-a").style.maxHeight = "0px";
+        o.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* Copiar prompt */
+  document.querySelectorAll(".copy-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy") || "";
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = "Copiado ✓";
+        btn.classList.add("ok");
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove("ok"); }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+
+  /* Calculadora de economia */
+  var range = document.getElementById("calcRange");
+  var out = document.getElementById("calcOut");
+  var freela = document.getElementById("calcFreela");
+  var eco = document.getElementById("calcEco");
+  function fmt(v){ return "R$ " + v.toLocaleString("pt-BR"); }
+  function updateCalc(){
+    var n = parseInt(range.value, 10);
+    var mensal = n * 50;
+    out.textContent = n + " vídeos";
+    freela.textContent = fmt(mensal);
+    eco.textContent = fmt(mensal * 12 - 67);
+    var pct = ((n - range.min) / (range.max - range.min)) * 100;
+    range.style.setProperty("--fill", pct + "%");
+  }
+  if (range) { range.addEventListener("input", updateCalc); updateCalc(); }
+
+  /* CTA fixo mobile: aparece após rolar além do hero */
+  var sticky = document.getElementById("stickyCta");
+  function onScroll(){
+    if (!sticky) return;
+    var y = window.scrollY || document.documentElement.scrollTop;
+    sticky.classList.toggle("show", y > 620);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
